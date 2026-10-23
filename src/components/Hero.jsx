@@ -18,10 +18,10 @@ export default function Hero() {
           Beckwith Drew It Up — I build tailored applications and sites for businesses, from dashboards and tools to full e‑commerce and marketing sites.
         </p>
         <div className="hero-actions">
-          <a href="#projects" className="hero-cta hero-cta-primary">
+          <a href="/work/" className="hero-cta hero-cta-primary">
             View work
           </a>
-          <a href="#contact" className="hero-cta hero-cta-secondary">
+          <a href="/contact/" className="hero-cta hero-cta-secondary">
             Get in touch
           </a>
         </div>

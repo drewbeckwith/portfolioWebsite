@@ -1,7 +1,6 @@
 .contact {
   padding-top: clamp(3rem, 8vw, 6rem);
   padding-bottom: clamp(3rem, 8vw, 6rem);
-  border-top: 1px solid var(--border);
 }
 
 .contact-lead {
@@ -48,4 +47,8 @@
 
 .contact-link:hover .contact-link-value {
   color: var(--accent-dim);
+}
+
+.contact-preview {
+  border-top: 1px solid var(--border);
 }

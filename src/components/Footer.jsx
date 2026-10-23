@@ -10,9 +10,9 @@ export default function Footer() {
           © {year} Drew Beckwith — Beckwith Drew It Up
         </p>
         <nav className="footer-nav" aria-label="Footer">
-          <a href="#projects">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="/work/">Work</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
         </nav>
       </div>
     </footer>

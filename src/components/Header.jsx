@@ -2,9 +2,9 @@ import { useState } from 'react'
 import './Header.css'
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ]
 
 export default function Header() {
@@ -12,7 +12,7 @@ export default function Header() {
 
   return (
     <header className="header">
-      <a href="#" className="header-logo" aria-label="Home">
+      <a href="/" className="header-logo" aria-label="Home">
         <span className="header-logo-bracket">&lt;</span>
         <span className="header-logo-text">Beckwith Drew It Up</span>
         <span className="header-logo-bracket">/&gt;</span>
@@ -38,6 +38,7 @@ export default function Header() {
               <a
                 href={href}
                 className="header-nav-link"
+                aria-current={window.location.pathname === href ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {label}
