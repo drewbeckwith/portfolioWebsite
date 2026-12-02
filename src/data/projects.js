@@ -63,7 +63,6 @@ export const projects = [
       'Launch text alerts through Twilio, so golfers hear about an open tee time even when they’re away from email.',
       'Turn guest alerts back on, so golfers can set an alert without creating an account.',
     ],
-    video: '[TODO: demo video]',
     screenshots: [
       {
         src: '/projects/score-a-tee/home-desktop.jpg',
@@ -115,14 +114,12 @@ export const projects = [
       { value: '16', label: 'dog training inquiries' },
       { value: '11', label: 'puppy inquiries in Oct–Nov 2026, the busiest two months this year' },
       { value: '8', label: 'states that inquiries came from, as far as Vermont and Louisiana' },
-      { value: '[TODO: puppies placed or deposits from site inquiries]', label: 'puppies placed from site inquiries' },
       { value: 'Top results', label: 'in search for “giant schnauzer breeders birmingham”' },
     ],
     next: [
       'Add a page that answers what buyers ask most often: price, upcoming litters and health testing.',
       'Add spam protection to the contact form. Most of its submissions are spam, which buries real inquiries.',
     ],
-    testimonial: { quote: '[TODO: owner testimonial]', name: '[TODO: owner name]', role: 'Owner, The Copper Cottage Canines' },
     screenshots: [
       {
         src: '/projects/tcck9/home-desktop.jpg',

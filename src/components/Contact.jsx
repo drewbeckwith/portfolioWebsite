@@ -6,7 +6,7 @@ const LINKS = [
   { label: 'Email', href: `mailto:${profile.email}`, value: profile.email },
   { label: 'Phone', href: `tel:${profile.phone}`, value: profile.phoneLabel },
   { label: 'LinkedIn', href: profile.linkedin, value: 'linkedin.com/in/drew-beckwith-522292200', external: true },
-  { label: 'GitHub', href: profile.github, value: profile.github, external: true },
+  { label: 'GitHub', href: profile.github, value: 'github.com/drewbeckwith', external: true },
 ]
 
 export function ContactLinks() {

@@ -6,9 +6,9 @@ export const profile = {
   phone: '+12565201411',
   phoneLabel: '(256) 520-1411',
   linkedin: 'https://www.linkedin.com/in/drew-beckwith-522292200/',
-  github: '[TODO: GitHub URL]',
-  // Add the PDF to public/ and put its path here, e.g. '/drew-beckwith-resume.pdf'
-  resume: '[TODO: resume PDF]',
+  github: 'https://github.com/drewbeckwith',
+  // To update: replace public/drew-beckwith-resume.pdf with a new export (same file name)
+  resume: '/drew-beckwith-resume.pdf',
 }
 
 export const isTodo = (value) => typeof value === 'string' && value.startsWith('[TODO')
