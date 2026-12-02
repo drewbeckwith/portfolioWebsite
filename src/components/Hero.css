@@ -43,6 +43,14 @@
   font-weight: 500;
 }
 
+.hero-tagline {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  font-weight: 500;
+  max-width: 560px;
+  margin-bottom: 1rem;
+  line-height: 1.45;
+}
+
 .hero-desc {
   color: var(--text-muted);
   font-size: clamp(1rem, 2vw, 1.125rem);
@@ -52,9 +60,15 @@
 }
 
 .hero-actions {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+.hero-cta-todo {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .hero-visual {
@@ -85,12 +99,9 @@
   50% { opacity: 0.8; transform: scale(1.05); }
 }
 
+/* Decorative only — hidden on small screens so it doesn't sit behind the links */
 @media (max-width: 768px) {
   .hero-visual {
-    right: 1rem;
-    top: auto;
-    bottom: 2rem;
-    transform: none;
-    opacity: 0.25;
+    display: none;
   }
 }

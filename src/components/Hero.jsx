@@ -1,4 +1,13 @@
+import { profile, isTodo } from '../data/profile'
+import Text from './Text'
 import './Hero.css'
+
+const LINKS = [
+  { label: 'Resume (PDF)', href: profile.resume, primary: true },
+  { label: 'LinkedIn', href: profile.linkedin, external: true },
+  { label: 'GitHub', href: profile.github, external: true },
+  { label: 'Email', href: `mailto:${profile.email}` },
+]
 
 export default function Hero() {
   return (
@@ -8,23 +17,36 @@ export default function Hero() {
           <span className="hero-label-prefix">$</span> whoami
         </p>
         <h1 id="hero-heading" className="hero-title">
-          Custom software
-          <br />
-          <span className="hero-title-accent">&amp; websites</span>
-          <br />
-          <span className="hero-title-sub">that ship.</span>
+          {profile.name}
         </h1>
-        <p className="hero-desc">
-          Beckwith Drew It Up — I build tailored applications and sites for businesses, from dashboards and tools to full e‑commerce and marketing sites.
+        <p className="hero-tagline">
+          Software engineer and team lead. I build integrations and websites that solve real problems for real
+          businesses.
         </p>
-        <div className="hero-actions">
-          <a href="/work/" className="hero-cta hero-cta-primary">
-            View work
-          </a>
-          <a href="/contact/" className="hero-cta hero-cta-secondary">
-            Get in touch
-          </a>
-        </div>
+        <p className="hero-desc">
+          I lead a team of 8 engineers at McLeod Software in Birmingham, AL. On the side, I build my own products and
+          websites for local businesses.
+        </p>
+        <ul className="hero-actions" aria-label="Links">
+          {LINKS.map(({ label, href, primary, external }) => (
+            <li key={label}>
+              {isTodo(href) ? (
+                <span className="hero-cta hero-cta-secondary hero-cta-todo">
+                  {label} <Text>{href}</Text>
+                </span>
+              ) : (
+                <a
+                  href={href}
+                  className={`hero-cta ${primary ? 'hero-cta-primary' : 'hero-cta-secondary'}`}
+                  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                >
+                  {label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="hero-visual" aria-hidden="true">
         <div className="hero-grid">

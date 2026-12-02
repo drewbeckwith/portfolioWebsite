@@ -1,0 +1,11 @@
+/* Visible placeholder for facts that still need filling in */
+.todo {
+  background: rgba(240, 136, 62, 0.12);
+  color: var(--orange);
+  border: 1px dashed var(--orange);
+  border-radius: 4px;
+  padding: 0 0.25em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}

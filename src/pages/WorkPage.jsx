@@ -4,17 +4,17 @@ import '../components/Projects.css'
 import './Page.css'
 
 const GROUPS = [
-  { type: 'software', title: 'Software & apps' },
-  { type: 'website', title: 'Websites' },
+  { type: 'software', title: 'Software & integrations' },
+  { type: 'website', title: 'Websites & SEO' },
 ]
 
 export default function WorkPage() {
   return (
     <section className="projects page">
       <p className="section-title">Work</p>
-      <h1 className="section-heading">Projects</h1>
+      <h1 className="section-heading">Case studies</h1>
       <p className="section-sub">
-        Custom software and websites I’ve built. Open any project for the full case study — the problem, what I built, the results, and screenshots.
+        Each one covers the client and the problem, what I learned in discovery, what I built, and the results.
       </p>
 
       {GROUPS.map(({ type, title }) => {
@@ -36,9 +36,9 @@ export default function WorkPage() {
       })}
 
       <div className="page-cta">
-        <p>Have something you want built?</p>
+        <p>Hiring, or have something you want built?</p>
         <a href="/contact/" className="hero-cta hero-cta-primary">
-          Start a project
+          Get in touch
         </a>
       </div>
     </section>

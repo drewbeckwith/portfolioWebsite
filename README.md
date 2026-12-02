@@ -39,16 +39,15 @@ Multi-page Vite build — each page is its own HTML file with its own `<title>`,
 
 The home page shows a short preview of Work, About, and Contact (`src/components/`); the full pages live in `src/pages/*Page.jsx`.
 
-**Adding a project case study:** add the project (with `overview`, `challenge`, `built`, `results`, and `screenshots`) to `src/data/projects.js`, put screenshots in `public/projects/<id>/`, then copy an existing `work/<id>/index.html` to `work/<new-id>/index.html` and update its `data-project`, title, description, and canonical URL. Vite picks up new `work/*` folders automatically; add the URL to `public/sitemap.xml`.
+**Adding a case study:** add an entry to `src/data/projects.js` with `result`, `summary`, `problem`, `discovery` (`intro`, `asked`, `needed`), `built`, `tradeoffs`, `results` (`{ value, label }`), `next`, and optionally `testimonial`, `video` (embed URL), `repo`, and `link`. Put a screenshot in `public/projects/<id>/`, then copy an existing `work/<id>/index.html` to `work/<new-id>/index.html` and update its `data-project`, title, description, Open Graph tags, and canonical URL. Vite picks up new `work/*` folders automatically; add the URL to `public/sitemap.xml`.
+
+**Placeholders:** any text written as `[TODO: ...]` renders highlighted in orange on the site, so nothing unfinished goes live unnoticed. Run `grep -rn "TODO" src index.html work about contact` to list them.
 
 To add a page, create the HTML file and entry, then add it to `build.rollupOptions.input` in `vite.config.js` and to `public/sitemap.xml`.
 
 ## Customize
 
-1. **Projects** — Edit `src/data/projects.js`. Add your real project titles, descriptions, `link` URLs, and optional `image` paths (put images in `public/`, e.g. `public/projects/screenshot.png` → `image: '/projects/screenshot.png'`). Use `type: 'software'` or `type: 'website'` to keep the two groups.
-
-2. **Contact** — In `src/components/Contact.jsx`, replace `you@example.com`, LinkedIn, and GitHub URLs with your real links.
-
-3. **Copy** — Update hero text and About section in `src/components/Hero.jsx` and `src/components/About.jsx` to match your voice and services.
-
-4. **Meta** — Change the `<title>` and `meta name="description"` in `index.html` for SEO.
+- **Links** (email, LinkedIn, GitHub, resume): `src/data/profile.js`
+- **Case studies**: `src/data/projects.js`
+- **Home page copy**: `src/components/Hero.jsx` and `src/components/About.jsx` (freelance section)
+- **Meta / Open Graph**: the `<head>` of each `index.html`

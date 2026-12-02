@@ -98,6 +98,14 @@
   color: var(--accent);
 }
 
+.project-card-result {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
 .project-card-desc {
   color: var(--text-muted);
   font-size: 0.9375rem;

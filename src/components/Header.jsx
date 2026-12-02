@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './Header.css'
 
 const NAV_LINKS = [
-  { label: 'Work', href: '/work/' },
+  { label: 'Case studies', href: '/work/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ]
@@ -12,9 +12,9 @@ export default function Header() {
 
   return (
     <header className="header">
-      <a href="/" className="header-logo" aria-label="Home">
+      <a href="/" className="header-logo" aria-label="Drew Beckwith, home">
         <span className="header-logo-bracket">&lt;</span>
-        <span className="header-logo-text">Beckwith Drew It Up</span>
+        <span className="header-logo-text">Drew Beckwith</span>
         <span className="header-logo-bracket">/&gt;</span>
       </a>
 
@@ -31,7 +31,7 @@ export default function Header() {
         <span className="header-menu-icon" data-open={menuOpen} />
       </button>
 
-      <nav id="nav-menu" className={`header-nav ${menuOpen ? 'header-nav-open' : ''}`}>
+      <nav id="nav-menu" aria-label="Main" className={`header-nav ${menuOpen ? 'header-nav-open' : ''}`}>
         <ul className="header-nav-list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>

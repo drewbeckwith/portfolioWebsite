@@ -1,82 +1,75 @@
-// Real client and personal work. Each project gets a case study page at /work/<id>/
+// Case studies. Each one gets a page at /work/<id>/
 // (create work/<id>/index.html — copy an existing one and change the id, title, and meta).
-// Screenshots live in public/projects/<id>/. The first screenshot is used as the card image.
+// Screenshots live in public/projects/<id>/. The first screenshot is the card image and page image.
+//
+// Any text written as "[TODO: ...]" shows up highlighted on the site until it's filled in.
+// Optional fields (testimonial, video, repo, link) are hidden when left out.
 export const projects = [
   {
     id: 'score-a-tee',
-    title: 'Score a Tee',
+    title: 'Score A Tee',
     type: 'software',
-    tagline: 'Find a tee time. Or let one find you.',
-    description:
-      'A full-stack tee time search engine that aggregates live availability from dozens of Alabama golf courses across multiple booking platforms into one fast, searchable app — with hourly updates and email alerts the moment a tee time opens.',
-    tags: ['Next.js', 'React', 'Tailwind CSS', 'Data Aggregation', 'Technical SEO'],
+    result: 'One search across 55 Alabama golf courses on 5 different booking systems, refreshed hourly.',
+    summary:
+      'A full-stack app that pulls tee times from 5 booking systems into one search, with email alerts when a matching time opens up.',
+    tags: ['React', 'Next.js', 'Supabase', 'REST APIs', 'Resend'],
     link: 'https://www.scoreatee.com',
-    role: 'Product design & full-stack development',
-    client: 'Personal product',
-    overview:
-      'Score a Tee is a web app I designed and built from the ground up to solve a problem every golfer knows: open tee times are scattered across dozens of course websites and booking platforms. Score a Tee brings them together in one place so golfers can search by location, date, time, and group size, then book direct with the course — no middleman, no booking fees.',
-    challenge:
-      'Golf courses in Alabama book through a patchwork of systems — foreUP, Club Caddie, Chronogolf, Troon Access, and their own websites — each with its own interface and data format. Finding an open slot meant checking site after site. The app needed to pull that fragmented data into a single, consistent experience, keep it fresh, and stay fast on any device.',
+    linkLabel: 'scoreatee.com',
+    role: 'Product, design & full-stack development',
+    client: 'My own product, built for Alabama golfers and course operators',
+    launched: 'July 9, 2026',
+    problem:
+      'Public tee times in Alabama are spread across many booking platforms. Each one has its own site, interface and data format. To find an open slot, golfers check site after site, and there’s no one place to see what’s open near them.',
+    discovery: {
+      intro:
+        'I gathered requirements from golfers and course operators. I also mapped which tee sheet provider each of 150+ Alabama public courses uses (foreUP, Club Prophet, Club Caddie, GolfNow and Chronogolf) to plan the integrations. Course operators had no worries about outside traffic. Many don’t even own their tee times, and they see it as free marketing that brings more bookings to their own site.',
+      asked:
+        'Local golfers wanted one place to search every available tee time, and alerts on their courses so they’d hear when a time opened up.',
+      needed:
+        'Golfers didn’t want the hassle of another account. They already have accounts with each course, so they needed one place to view every tee time, then book on the course’s own site. They also wanted an easy way to share an open tee time with friends.',
+    },
     built: [
       {
-        title: 'Tee time aggregation pipeline',
-        text: 'Integrations with multiple golf booking platforms that normalize availability into one unified data model, refreshed every hour across 57 courses.',
+        title: 'Six integrations, one data model',
+        text: 'Six integrations across five booking systems: foreUP, Club Caddie (two ways), Chronogolf, Troon Access and one course’s own booking site. Each is normalized into one tee time model and refreshed every hour.',
       },
       {
-        title: 'Search & filtering',
-        text: 'Search by course, city, or zip code with geolocation and radius filters, plus date ranges, time of day, and group size.',
+        title: 'Search',
+        text: 'Search by course, city or zip code, date, time of day and group size, in a React and Next.js app.',
       },
       {
         title: 'Tee time alerts',
-        text: 'User accounts and saved alerts that send an email notification the moment a matching tee time opens up.',
+        text: 'Saved searches that send an email through Resend as soon as a matching tee time opens.',
       },
       {
         title: 'Book direct',
-        text: 'Deep links straight into each course’s booking flow, so golfers book with the course and pay no extra fees.',
+        text: 'Links go straight into each course’s own booking flow, so golfers book with the account they already have and pay no extra fees.',
       },
       {
-        title: 'SEO landing pages',
-        text: 'Server-rendered, search-optimized pages for 10+ Alabama metro areas and the RTJ Golf Trail, with structured metadata and Open Graph share images.',
-      },
-      {
-        title: 'Course directory',
-        text: 'A searchable directory of 61 public courses with “nearest” sorting, booking platform details, and per-course alerts.',
-      },
-      {
-        title: 'Accessible, mobile-first UI',
-        text: 'A responsive Tailwind CSS interface with keyboard-friendly focus states and skip links, deployed on Vercel for fast global delivery.',
+        title: 'Share button',
+        text: 'One tap copies a tee time to the clipboard, so golfers can send friends what’s open at any course.',
       },
     ],
+    tradeoffs:
+      'I refresh tee times every hour instead of checking them live. In practice that’s enough: if you set an alert on a popular, fully booked tee time a few days ahead, you almost always get alerted when a spot opens.',
     results: [
-      'Live availability for 61 public courses across Alabama in a single search',
-      'Hourly data refresh across 57 courses on several different booking platforms',
-      'Automated email alerts that turn sold-out searches into booked rounds',
-      'Location landing pages built to rank for local “tee times near me” searches',
+      { value: '55', label: 'courses with live tee times (61 listed)' },
+      { value: '5', label: 'booking systems integrated (6 integrations)' },
+      { value: '14', label: 'account sign-ups' },
+      { value: '47', label: 'alert emails sent, listing 126 open tee times' },
+      { value: '40', label: 'Book clicks from 24 visitors since tracking began Oct 16, 2026' },
     ],
+    next: [
+      'Launch text alerts through Twilio, so golfers hear about an open tee time even when they’re away from email.',
+      'Turn guest alerts back on, so golfers can set an alert without creating an account.',
+    ],
+    video: '[TODO: demo video]',
     screenshots: [
       {
         src: '/projects/score-a-tee/home-desktop.jpg',
-        alt: 'Score a Tee home page with tee time search and alert sign-up',
-        caption: 'Home page — search by location, date, time, and group size, or set an alert.',
+        alt: 'Score A Tee home page with tee time search and alert sign-up',
+        caption: 'Search by location, date, time and group size, or set an alert.',
         device: 'desktop',
-      },
-      {
-        src: '/projects/score-a-tee/area-desktop.jpg',
-        alt: 'Birmingham tee times page listing live times at local courses',
-        caption: 'Location landing page — live tee times and prices across the Birmingham metro.',
-        device: 'desktop',
-      },
-      {
-        src: '/projects/score-a-tee/courses-desktop.jpg',
-        alt: 'Directory of public golf courses in Alabama',
-        caption: 'Course directory — 61 courses with booking platform details.',
-        device: 'desktop',
-      },
-      {
-        src: '/projects/score-a-tee/home-mobile.jpg',
-        alt: 'Score a Tee on a phone',
-        caption: 'Mobile-first, responsive design.',
-        device: 'mobile',
       },
     ],
   },
@@ -84,67 +77,58 @@ export const projects = [
     id: 'tcck9',
     title: 'The Copper Cottage Canines',
     type: 'website',
-    tagline: 'Purposeful breeding. Quality training. Lifelong companionship.',
-    description:
-      'Built a complete web presence for a Giant & Miniature Schnauzer breeder and dog trainer in the Birmingham, AL area — a custom, mobile-responsive website optimized for local search that increased their online visibility and helps grow the business.',
-    tags: ['Webflow', 'Custom Web Design', 'Responsive Design', 'Local SEO', 'Lead Generation'],
+    result: '60 puppy inquiries and 16 training inquiries through the new site, from a business that had no website before.',
+    summary:
+      'A new website and local SEO for a Schnauzer breeder and dog trainer near Birmingham, AL. Its contact form has brought in 60 puppy inquiries since October 2024.',
+    tags: ['Webflow', 'Local SEO', 'Responsive design'],
     link: 'https://www.tcck9.com',
-    role: 'Web design & development',
-    client: 'Schnauzer breeder & trainer · Helena, AL',
-    overview:
-      'The Copper Cottage Canines is a Giant and Miniature Schnauzer breeder and professional dog training business in the Helena–Birmingham, Alabama area. Before this project, they didn’t have a website of their own. I designed and built their online presence from scratch — giving them a professional, credible home on the web that showcases their dogs, explains their breeding program, and turns visitors into inquiries.',
-    challenge:
-      'Families looking for a well-bred puppy — and dog owners looking for a trainer — research heavily online before reaching out. Without a website, the business was hard to find in search and had no single place to tell its story: health testing, temperament, working titles, current litters, and training services. They needed a site that built trust quickly, worked beautifully on phones, and made getting in touch effortless.',
+    linkLabel: 'tcck9.com',
+    role: 'Web design, development & SEO',
+    client: 'Giant & Miniature Schnauzer breeder and dog trainer · Helena, AL',
+    launched: 'September 3, 2024',
+    problem:
+      'Before working with me, The Copper Cottage Canines were only on Facebook and had no website of their own. That left them out of every search for “breeders near me”, so buyers had a hard time finding them.',
+    discovery: {
+      intro: 'I met with the owners to gather requirements for the site.',
+      asked: 'The owners wanted to boost their online presence.',
+      needed:
+        'To show up when buyers search for a breeder. Facebook alone couldn’t do that, so they needed a site of their own, built to rank in local search.',
+    },
     built: [
       {
-        title: 'Custom brand-driven design',
-        text: 'A warm copper-and-charcoal visual identity with elegant serif typography and full-bleed photography that reflects the character of the business.',
-      },
-      {
-        title: 'Clear information architecture',
-        text: 'Dedicated pages for the males, females, litters, training programs, and contact — so visitors find exactly what they came for.',
-      },
-      {
-        title: 'Mobile-responsive layouts',
-        text: 'Responsive design across desktop, tablet, and mobile, since most visitors find the business on their phones.',
+        title: 'Webflow site',
+        text: 'Pages for their males, females, litters, training and contact. Built on Webflow so the owners can post new litters without touching code.',
       },
       {
         title: 'Local SEO',
-        text: 'Search-optimized page titles, meta descriptions, and Open Graph tags targeting Schnauzer breeder and dog trainer searches in the Helena–Birmingham area.',
+        text: 'Page titles, meta descriptions and Open Graph tags aimed at Schnauzer breeder and dog trainer searches in the Helena–Birmingham area.',
       },
       {
-        title: 'Conversion-focused calls to action',
-        text: 'Prominent “Get in touch” buttons and a streamlined contact page to turn visitors into puppy and training inquiries.',
-      },
-      {
-        title: 'Easy-to-update content',
-        text: 'Built on Webflow so litter announcements, dog profiles, and training content can be kept current without touching code.',
+        title: 'Mobile first',
+        text: 'Responsive layouts and clear “Get in touch” buttons, so visitors on phones can reach out in a tap.',
       },
     ],
+    tradeoffs:
+      'I chose Webflow because it handles the developer-to-client workflow well. The owners pay for everything on their own account, and I work on the site as an outside developer with access. Webflow’s forms email each inquiry straight to the owners and can be exported, which is where the inquiry numbers below come from.',
     results: [
-      'Established a professional online presence where there was none before',
-      'Increased visibility in local search for the Helena–Birmingham area',
-      'Gave prospective families and training clients a clear path to reach out',
-      'Strengthened the brand and supported overall business growth',
+      { value: '60', label: 'puppy inquiries through the contact form (Oct 2024 – Nov 2026)' },
+      { value: '16', label: 'dog training inquiries' },
+      { value: '11', label: 'puppy inquiries in Oct–Nov 2026, the busiest two months this year' },
+      { value: '8', label: 'states that inquiries came from, as far as Vermont and Louisiana' },
+      { value: '[TODO: puppies placed or deposits from site inquiries]', label: 'puppies placed from site inquiries' },
+      { value: 'Top results', label: 'in search for “giant schnauzer breeders birmingham”' },
     ],
+    next: [
+      'Add a page that answers what buyers ask most often: price, upcoming litters and health testing.',
+      'Add spam protection to the contact form. Most of its submissions are spam, which buries real inquiries.',
+    ],
+    testimonial: { quote: '[TODO: owner testimonial]', name: '[TODO: owner name]', role: 'Owner, The Copper Cottage Canines' },
     screenshots: [
       {
         src: '/projects/tcck9/home-desktop.jpg',
         alt: 'The Copper Cottage Canines home page with hero photo and navigation',
-        caption: 'Home page — brand-driven hero with clear calls to action.',
+        caption: 'Home page with clear calls to action.',
         device: 'desktop',
-      },
-      {
-        src: '/projects/tcck9/litters-desktop.jpg',
-        alt: 'Litter announcements page',
-        caption: 'Litters page — upcoming litter announcements and pedigree highlights.',
-        device: 'desktop',
-      },
-      {
-        src: '/projects/tcck9/home-mobile.jpg',
-        alt: 'The Copper Cottage Canines home page on a phone',
-        caption: 'Responsive mobile layout.',
-        device: 'mobile',
       },
     ],
   },

@@ -15,8 +15,8 @@ const NEXT_STEPS = [
     text: 'I’ll read through your message and follow up with any questions.',
   },
   {
-    title: 'We talk',
-    text: 'A quick call to go over your goals and what you need.',
+    title: 'A quick call',
+    text: 'I set up a short call with you to go over your goals and what you need.',
   },
   {
     title: 'You get a plan',
@@ -30,7 +30,7 @@ export default function ContactPage() {
       <p className="section-title">Contact</p>
       <h1 className="section-heading">Get in touch</h1>
       <p className="section-sub contact-lead">
-        Have a project in mind? Tell me what you’re building and I’ll get back to you. Based in Birmingham, AL.
+        Hiring, or have a project in mind? Send me a note and I’ll get back to you. Based in Birmingham, AL.
       </p>
 
       <ContactLinks />

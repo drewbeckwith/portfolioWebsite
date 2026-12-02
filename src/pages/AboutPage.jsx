@@ -12,7 +12,7 @@ const INTERESTS = [
 const PROCESS = [
   {
     title: 'Discover',
-    text: 'We talk through your business, who you’re building for, and what success looks like.',
+    text: 'I meet with you to learn about your business, who you’re building for, and what success looks like.',
   },
   {
     title: 'Plan & design',
@@ -133,7 +133,7 @@ export default function AboutPage() {
           Let’s talk
         </a>
         <a href="/work/" className="hero-cta hero-cta-secondary">
-          See my work
+          See case studies
         </a>
       </div>
     </section>

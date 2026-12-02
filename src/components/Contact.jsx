@@ -1,26 +1,38 @@
+import { profile, isTodo } from '../data/profile'
+import Text from './Text'
 import './Contact.css'
+
+const LINKS = [
+  { label: 'Email', href: `mailto:${profile.email}`, value: profile.email },
+  { label: 'Phone', href: `tel:${profile.phone}`, value: profile.phoneLabel },
+  { label: 'LinkedIn', href: profile.linkedin, value: 'linkedin.com/in/drew-beckwith-522292200', external: true },
+  { label: 'GitHub', href: profile.github, value: profile.github, external: true },
+]
 
 export function ContactLinks() {
   return (
-    <div className="contact-links">
-      <a href="mailto:drewbeckwith12@gmail.com" className="contact-link">
-        <span className="contact-link-label">Email</span>
-        <span className="contact-link-value">drewbeckwith12@gmail.com</span>
-      </a>
-      <a href="tel:+12565201411" className="contact-link">
-        <span className="contact-link-label">Phone</span>
-        <span className="contact-link-value">(256) 520-1411</span>
-      </a>
-      <a
-        href="https://www.linkedin.com/in/drew-beckwith-522292200/"
-        className="contact-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span className="contact-link-label">LinkedIn</span>
-        <span className="contact-link-value">linkedin.com/in/drew-beckwith-522292200</span>
-      </a>
-    </div>
+    <ul className="contact-links">
+      {LINKS.map(({ label, href, value, external }) => (
+        <li key={label}>
+          {isTodo(href) ? (
+            <span className="contact-link">
+              <span className="contact-link-label">{label}</span>
+              <Text>{value}</Text>
+            </span>
+          ) : (
+            <a
+              href={href}
+              className="contact-link"
+              {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              <span className="contact-link-label">{label}</span>
+              <span className="contact-link-value">{value}</span>
+              {external && <span className="sr-only"> (opens in a new tab)</span>}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -31,7 +43,7 @@ export default function Contact() {
       <p className="section-title">Contact</p>
       <h2 className="section-heading">Get in touch</h2>
       <p className="section-sub contact-lead">
-        Have a project in mind? Tell me what you’re building and I’ll get back to you.
+        Hiring, or have a project in mind? Send me a note and I’ll get back to you.
       </p>
       <ContactLinks />
       <a href="/contact/" className="section-more">
